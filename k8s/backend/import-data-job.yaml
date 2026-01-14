@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
       - name: import-data
-        image: rybakodmitry2077/foodgram-st:v.2.1
+        image: azamatbaimurzin/foodgram-st:v.2.1
         command: ["python",  "manage.py", "import_data"]
         env:
         - name: DB_HOST

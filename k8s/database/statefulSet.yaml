@@ -24,12 +24,12 @@ spec:
         - name: postgres-data
           mountPath: /var/lib/postgresql/data
         env:
-        - name: DB_NAME
+        - name: POSTGRES_DB
           valueFrom:
             configMapKeyRef:
               name: postgres-configmap
               key: DB_NAME
-        - name: DB_USER
+        - name: POSTGRES_USER
           valueFrom:
             configMapKeyRef:
               name: postgres-configmap
@@ -47,4 +47,4 @@ spec:
       storageClassName: "standard"
       resources:
         requests:
-          storage: 10Gi
+          storage: 5Gi

@@ -1,7 +1,7 @@
 deployment:
   replicas: 3
   image:
-    name: rybakodmitry2077/foodgram-st
+    name: azamatbaimurzin/foodgram-st
     tag: v.2.1
   ports:
     containerPort: 8000

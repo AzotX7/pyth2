@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
       - name: collectstatic
-        image: rybakodmitry2077/foodgram-st:v.2.1
+        image: azamatbaimurzin/foodgram-st:v.2.1
         command: ["python",  "manage.py", "collectstatic", "--no-input"]
         volumeMounts:
         - name: static-files

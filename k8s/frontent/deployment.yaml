@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: rybakodmitry2077/foodgram-frontend-st:latest
+        image: azamatbaimurzin/foodgram-st:v.2.1
         ports:
         - containerPort: 80
         command: ["nginx"]

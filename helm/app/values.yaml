@@ -17,6 +17,6 @@ postgres:
     postgres-name: ref+vault://secrets/db#/postgres-name
 
 ingress:
-  host: foodgram.local
+  host: vault-app.foodgram.local
   port:
     number: 80

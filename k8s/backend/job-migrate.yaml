@@ -1,30 +1,15 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: batch/v1
+kind: Job
 metadata:
-  name: foodgram-backend
+  name: django-migrate
   namespace: foodgram
-  labels:
-    app: foodgram-backend
 spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: foodgram-backend
   template:
-    metadata:
-      labels:
-        app: foodgram-backend
     spec:
       containers:
-      - name: foodgram-backend
-        image: rybakodmitry2077/foodgram-st:v.2.1
-        ports:
-        - containerPort: 8000
-        volumeMounts:
-        - name: foodgram-static
-          mountPath: /app/backend_static/
-        - name: foodgram-media
-          mountPath: /app/backend_media/
+      - name: migrate
+        image: azamatbaimurzin/foodgram-st:v.2.1
+        command: ["python",  "manage.py", "migrate", "--no-input"]
         env:
         - name: DB_HOST
           valueFrom:
@@ -51,11 +36,5 @@ spec:
             secretKeyRef:
               name: postgres-secret
               key: postgres-password
-      volumes:
-        - name: foodgram-static
-          persistentVolumeClaim:
-            claimName: static-pvc
-        - name: foodgram-media
-          persistentVolumeClaim:
-            claimName: media-pvc
-
+      restartPolicy: OnFailure
+  backoffLimit: 4
